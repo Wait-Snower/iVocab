@@ -1,10 +1,11 @@
-import { entryKey, entryText, exportLibrary, mergeEntries, parseImport, parseLibrary, pickEntry, statuses } from './vocab.js';
+import { entryKey, entryText, exportLibrary, mergeEntries, parseImport, parseLibrary, pickEntry, searchEntries, statuses } from './vocab.js';
 
 const byId = (id) => document.getElementById(id);
 const storageKey = `ivocab:library:v1:${new URL('./', import.meta.url).pathname}`;
 const editor = byId('editor');
 const deletion = byId('deletion');
 const importInput = byId('import-file');
+const librarySearch = byId('library-search');
 const wordList = byId('word-list');
 const answerActions = byId('answer-actions');
 const answerButtons = [...answerActions.querySelectorAll('button')];
@@ -149,19 +150,27 @@ function makeWordRow(entry) {
   return row;
 }
 
+function renderLibrary() {
+  const query = librarySearch.value.trim();
+  const matches = searchEntries(entries, query);
+  byId('library-count').textContent = query
+    ? `匹配 ${matches.length} / ${entries.length} 个词条`
+    : `${entries.length} 个词条`;
+  byId('empty-library').hidden = entries.length > 0;
+  byId('no-search-results').hidden = entries.length === 0 || matches.length > 0;
+  wordList.hidden = matches.length === 0;
+  const rows = document.createDocumentFragment();
+  for (const entry of matches.slice().reverse()) rows.append(makeWordRow(entry));
+  wordList.replaceChildren(rows);
+}
+
 function render() {
   const counts = { new: 0, forgotten: 0, remembered: 0 };
   for (const entry of entries) counts[entry.status]++;
   for (const [status, count] of Object.entries(counts)) byId(`${status}-count`).textContent = count;
 
-  const countText = `${entries.length} 个词条`;
-  byId('review-count').textContent = countText;
-  byId('library-count').textContent = countText;
-  byId('empty-library').hidden = entries.length > 0;
-  wordList.hidden = !entries.length;
-  const rows = document.createDocumentFragment();
-  for (const entry of entries.slice().reverse()) rows.append(makeWordRow(entry));
-  wordList.replaceChildren(rows);
+  byId('review-count').textContent = `${entries.length} 个词条`;
+  renderLibrary();
   renderReview();
 }
 
@@ -294,6 +303,7 @@ function downloadBackup() {
 
 byId('review-tab').addEventListener('click', () => showView('review'));
 byId('library-tab').addEventListener('click', () => showView('library'));
+librarySearch.addEventListener('input', renderLibrary);
 for (const button of answerButtons) button.addEventListener('click', () => answer(button.id));
 byId('next').addEventListener('click', () => {
   selectCard();

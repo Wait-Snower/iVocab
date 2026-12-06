@@ -137,6 +137,17 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .status-pill[data-status="remembered"] { background: #e8f7ef; color: #226747; }
 
 .library-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+#library-search {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #dce1ec;
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--ink);
+}
+#library-search::placeholder { color: var(--muted); }
 .empty-library { display: grid; justify-items: center; align-content: center; text-align: center; min-height: 245px; padding: 28px 20px; }
 .empty-book { color: var(--blue); margin-bottom: 15px; }
 .word-list { margin: 0; padding: 0; list-style: none; }
@@ -192,6 +203,7 @@ dialog p { color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
   .main { padding-top: 32px; }
   .section-heading { margin-bottom: 20px; gap: 10px; }
   .section-heading p { margin-top: 7px; }
+  #library-search { flex-basis: 100%; }
   .empty-review, .review-card { min-height: 345px; padding-inline: 18px; border-radius: 17px; }
   .review-stats { gap: 7px; margin-top: 12px; }
   .review-stats > div { min-height: 61px; align-items: start; justify-content: center; flex-direction: column; padding: 7px 9px; gap: 4px; }

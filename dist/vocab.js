@@ -19,6 +19,15 @@ export function entryKey({ word, definition }) {
   return JSON.stringify([word, definition]);
 }
 
+export function searchEntries(entries, query) {
+  const term = query.trim().toLowerCase();
+  if (!term) return entries;
+
+  return entries.filter(({ word, definition }) =>
+    word.toLowerCase().includes(term) || definition.toLowerCase().includes(term),
+  );
+}
+
 export function pickEntry(entries, previousId, random = Math.random) {
   const alternatives = entries.filter(({ id }) => id !== previousId);
   const candidates = alternatives.length ? alternatives : entries;

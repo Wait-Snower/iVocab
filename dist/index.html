@@ -23,10 +23,7 @@
       <p id="storage-error" class="notice error" role="alert" hidden></p>
       <section id="review-view" aria-labelledby="review-title">
         <header class="section-heading">
-          <div>
-            <h1 id="review-title" tabindex="-1">复习</h1>
-            <p>回想单词的释义，按自己的节奏复习。</p>
-          </div>
+          <h1 id="review-title" tabindex="-1">复习</h1>
           <span id="review-count" class="count-label">0 个词条</span>
         </header>
 
@@ -74,11 +71,12 @@
         <header class="section-heading">
           <div>
             <h1 id="library-title" tabindex="-1">词库</h1>
-            <p id="library-count">0 个词条</p>
+            <p id="library-count" aria-live="polite">0 个词条</p>
           </div>
           <button class="button primary" type="button" data-add><span class="plus" aria-hidden="true"></span>添加单词</button>
         </header>
         <div class="library-toolbar">
+          <input id="library-search" type="search" aria-label="搜索单词或释义" aria-controls="word-list" placeholder="搜索单词或释义" autocomplete="off">
           <button class="button secondary" type="button" data-import>导入词库</button>
           <button id="export" class="button secondary" type="button">导出词库</button>
         </div>
@@ -86,6 +84,9 @@
           <span class="nav-icon book empty-book" aria-hidden="true"></span>
           <h2>词库还是空的</h2>
           <p>添加或导入单词后，就可以开始复习。</p>
+        </div>
+        <div id="no-search-results" class="surface empty-library" hidden>
+          <h2>没有匹配的词条</h2>
         </div>
         <ul id="word-list" class="surface word-list" aria-label="词条" hidden></ul>
       </section>

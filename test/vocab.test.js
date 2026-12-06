@@ -1,12 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { exportLibrary, mergeEntries, parseImport, pickEntry } from '../dist/vocab.js';
+import { exportLibrary, mergeEntries, parseImport, pickEntry, searchEntries } from '../dist/vocab.js';
 
 const entry = (word, definition, status = 'new') => ({ word, definition, status });
 const fresh = { ...entry('still', '仍然'), id: 'fresh' };
 const missed = { ...entry('serene', '宁静的', 'forgotten'), id: 'missed' };
 const remembered = { ...entry('quiet', '安静的', 'remembered'), id: 'remembered' };
 const entries = [fresh, missed, remembered];
+
+test('search matches part of a word or definition and restores all entries when cleared', () => {
+  assert.deepEqual(searchEntries(entries, '  REN '), [missed]);
+  assert.deepEqual(searchEntries(entries, '静的'), [missed, remembered]);
+  assert.deepEqual(searchEntries(entries, 'missing'), []);
+  assert.deepEqual(searchEntries(entries, '  '), entries);
+});
 
 test('review draws a weighted category independent of its size', () => {
   const manyRemembered = Array.from({ length: 100 }, () => remembered);
